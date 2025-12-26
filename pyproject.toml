@@ -1,0 +1,16 @@
+[project]
+name = "renewable-Energy-Data-Analysis"
+version = "1.0.0"
+description = "Data Analysis exercise with EDA, Data Engineering principles, and Data Visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "httpx>=0.28.1",
+    "kagglehub>=0.3.13",
+    "matplotlib>=3.10.7",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "requests>=2.32.5",
+    "seaborn>=0.13.2",
+]

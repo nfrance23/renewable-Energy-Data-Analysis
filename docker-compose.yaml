@@ -1,0 +1,45 @@
+services:
+  superset:
+    image: apache/superset:latest
+    container_name: superset_app
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: eG5o5aD95ctKktZl+aonw7QJT4TGgy9v7AQxpmMko0HYrpLr3ClsBV44
+      DATABASE_DIALECT: postgresql
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_USER: superset
+      DATABASE_PASSWORD: superset_password
+      DATABASE_DB: superset
+      SQLITE_FILE_PATH: /app/renewablenergy.db
+    volumes:
+      - ./renewablenergy.db:/app/renewablenergy.db
+      - superset_home:/app/superset_home
+    depends_on:
+      - db
+    networks:
+      - superset_network
+  db:
+    image: postgres:13
+    container_name: superset_db
+    restart: unless-stopped
+    ports:
+      - "5432:5490"
+    environment:
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - superset_network
+volumes:
+  postgres_data:
+  superset_home:
+
+networks:
+  superset_network:
+    driver: bridge
+  
